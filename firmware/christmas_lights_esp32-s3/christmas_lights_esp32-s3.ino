@@ -47,6 +47,29 @@ void showPortal() {
     FastLED.show();
 }
 
+void showAddress() {
+    IPAddress ip = WiFi.localIP();
+    int ledIndex = 0;
+
+    // Loop through the four IP octets
+    for (int octet = 0; octet < 4; octet++) {
+
+        // Display each octet as 8 bits
+        for (int bit = 7; bit >= 0; bit--) {
+
+            bool value = (ip[octet] >> bit) & 1;
+
+            leds[ledIndex] = value ? CRGB::White : CRGB::Black;
+
+            ledIndex++;
+        }
+        leds[ledIndex] = CHSV(HUE_RED, 255, 255);
+        ledIndex++;
+    }
+
+    FastLED.show();
+}
+
 // ---------- saved credentials (own storage, independent of WiFi driver) ----------
 bool loadCreds(String &ssid, String &pass) {
     prefs.begin("wifi", true);
@@ -184,7 +207,8 @@ void setup() {
     Serial.print("Connected. IP address: ");
     Serial.println(WiFi.localIP());
 
-    FastLED.clear(true);
+    showAddress();
+    // FastLED.clear(true);
     udp.begin(PORT);
 }
 
@@ -209,7 +233,8 @@ void loop() {
         FastLED.show();
 
     } else if (!idle && millis() - lastFrame > STREAM_TIMEOUT_MS) {
-        FastLED.clear(true);
+        showAddress();
+        // FastLED.clear(true);
         idle = true;
     }
 }
