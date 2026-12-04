@@ -8,10 +8,10 @@ class LedStrip:
         self.pixels: list[tuple[int,int,int]] = [(0,0,0)] * num_leds
 
     def clear(self) -> None:
-        self.pixels = [(0,0,0)] * self.num_leds
+        self.pixels[:] = [(0,0,0)] * self.num_leds
 
     def fill(self, color: tuple[int, int, int]) -> None:
-        self.pixels = [color] * self.num_leds
+        self.pixels[:] = [color] * self.num_leds
 
     def __getitem__(self, index: int) -> tuple[int, int, int]:
         return self.pixels[index]
