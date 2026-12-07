@@ -95,7 +95,7 @@ def open_decoded(args):
         sys.exit("File/URL input needs miniaudio: pip install miniaudio")
 
     fmt = miniaudio.SampleFormat.SIGNED16
-    closer = lambda: None  # noqa: E731
+    closer = lambda: None
     if args.input.startswith(("http://", "https://")):
         client = miniaudio.IceCastClient(args.input)
         stream = miniaudio.stream_any(client, client.audio_format, output_format=fmt,
