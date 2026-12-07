@@ -6,7 +6,7 @@ A 100-LED WS2811 strip driven by an ESP8266. The microcontroller is a "dumb" dis
 
 ```
 firmware/led_strip/   ESP8266 sketch: WiFi setup portal + UDP frame receiver
-sender/               Python scripts that generate frames and send them to the strip
+python/src/sender/    Python scripts that generate frames and send them to the strip
   strip.py            shared constants, UDP sender, frame-rate clock
   effects.py          standalone light effects (rainbow, comet, fire, twinkle, ...)
   music_sync.py       spectrum visualizer driven by an internet radio stream
@@ -22,13 +22,17 @@ On first boot the strip opens a `LED-Strip-Setup` WiFi network; join it and ente
 ## Sender
 
 ```bash
-cd sender
+cd python
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 
-.venv/bin/python effects.py <strip-ip>                     # cycle all effects
-.venv/bin/python effects.py <strip-ip> --effect fire --brightness 0.5
-.venv/bin/python music_sync.py <stream-url> <strip-ip> --delay 0.3
+source .venv/bin/python
+
+cd src/sender
+
+python effects.py <strip-ip>                     # cycle all effects
+python effects.py <strip-ip> --effect fire --brightness 0.5
+python music_sync_no_ffmpeg.py <strip-ip> <stream-url> --delay 1000[ms] --fps 30 --brightness 1[0..1] -m [tree | spectrum | fireflies]
 ```
 
 `music_sync.py` requires `ffmpeg` on the PATH.
