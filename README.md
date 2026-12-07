@@ -1,5 +1,7 @@
 # Christmas 2026 LED Strip
 
+> **Note:** This is a personal hobby project. It's public only because it needs to be (for hosting/access reasons), not because it's meant for anyone else. There's nothing important here, so no support, stability, or maintenance is promised.
+
 A 100-LED WS2811 strip driven by an ESP8266. The microcontroller is a "dumb" display: it receives raw RGB frames over UDP and shows them. All the animation logic runs on a computer (the sender).
 
 ```
