@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 LED strip emulator: a drop-in stand-in for the ESP8266 + WS2811 firmware.
 
@@ -20,7 +19,7 @@ import socket
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import urlparse, parse_qs
+from urllib.parse import parse_qs, urlparse
 
 TIMEOUT_S = 0.5
 MAX_BROWSER_FPS = 60
