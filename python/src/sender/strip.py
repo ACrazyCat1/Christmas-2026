@@ -2,6 +2,7 @@
 import socket
 import time
 
+# pyrefly: ignore[missing-import]
 import numpy as np
 
 NUM_LEDS = 100

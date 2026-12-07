@@ -35,9 +35,9 @@ def wavelength_to_rgb(wavelength_nm: float) -> tuple[int, int, int]:
         factor = 1.0
 
     return (
-        int(round(r * factor * 255)),
-        int(round(g * factor * 255)),
-        int(round(b * factor * 255)),
+        round(r * factor * 255),
+        round(g * factor * 255),
+        round(b * factor * 255),
     )
 
 
@@ -88,8 +88,8 @@ def build_dispersion_frame(
         center = bounce_position(elapsed_s * velocity_leds_per_sec, span)
 
         # Only evaluate nearby LEDs for fast 60 FPS updates
-        lo = max(0, int(math.floor(center - trail_width * 3.0)))
-        hi = min(num_leds - 1, int(math.ceil(center + trail_width * 3.0)))
+        lo = max(0, math.floor(center - trail_width * 3.0))
+        hi = min(num_leds - 1, math.ceil(center + trail_width * 3.0))
 
         for led in range(lo, hi + 1):
             d = led - center
