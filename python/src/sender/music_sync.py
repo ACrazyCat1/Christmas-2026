@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Decode an internet radio stream and drive the ESP8266 LED strip over UDP."""
 import argparse
 import colorsys
@@ -7,6 +6,7 @@ import threading
 import time
 from collections import deque
 
+# pyrefly: ignore[missing-import]
 import numpy as np
 from strip import NUM_LEDS, PORT, Strip, frame_clock
 
