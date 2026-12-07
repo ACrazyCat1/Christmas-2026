@@ -3,10 +3,10 @@ LED strip emulator: a drop-in stand-in for the ESP8266 + WS2811 firmware.
 
 Listens for raw pixel frames over UDP (default port 4210, 300 bytes = 100 LEDs x RGB)
 and shows them live in a browser. Mirrors the firmware's documented behaviour:
-  * only packets of exactly LEDS*3 bytes are accepted, others are discarded
-  * newest frame wins
-  * if no valid frame arrives for 500 ms the strip blanks once, then stays dark
-  * no replies are ever sent over UDP
+- only packets of exactly LEDS*3 bytes are accepted, others are discarded
+- newest frame wins
+- if no valid frame arrives for 500 ms the strip blanks once, then stays dark
+- no replies are ever sent over UDP
 
 No dependencies, Python 3.8+.   Usage:  python3 led_emulator.py
 Then open http://localhost:8080 and point your sender at 127.0.0.1:4210.
@@ -283,7 +283,7 @@ code{background:var(--bg);padding:1px 5px;border-radius:4px}
     </section>
     <section><h2>Display</h2>
       <div class="row"><span>Layout</span>
-        <select id="layout"><option value="strip">Straight strip</option><option value="snake">Serpentine rows</option><option value="ring">Ring</option><option value="grid">Grid (row-major)</option></select></div>
+        <select id="layout"><option value="strip">Straight strip</option><option value="snake">Serpentine rows</option><option value="ring">Ring</option><option value="grid">Grid (row-major)</option><option value="tree">Christmas tree</option></select></div>
       <div class="row"><span>Brightness</span><span id="bv" class="mut">100%</span></div>
       <input id="bright" type="range" min="5" max="100" value="100">
       <div class="row"><span>Show indices</span><input id="idx" type="checkbox"></div>
@@ -316,6 +316,17 @@ function computeLayout(){
   }else if(layout==='ring'){
     const R=Math.min(W,H)/2-pad; radius=Math.max(2,Math.min(12,Math.PI*R/N*.8));
     for(let i=0;i<N;i++){const a=i/N*Math.PI*2-Math.PI/2;pos.push([W/2+R*Math.cos(a),H/2+R*Math.sin(a)]);}
+  }else if(layout==='tree'){
+    const topY=pad+16, botY=H-pad-12, hSpan=Math.max(40,botY-topY);
+    const maxHalfW=Math.min((W-pad*2)/2, hSpan*0.48), turns=5.5;
+    radius=Math.max(3,Math.min(11,Math.hypot(maxHalfW*2,hSpan)/N*1.35));
+    for(let i=0;i<N;i++){
+      const t=N>1?i/(N-1):0;
+      const y=topY+t*hSpan;
+      const halfW=maxHalfW*(0.06+0.94*t);
+      const x=W/2+Math.cos(t*turns*Math.PI*2)*halfW;
+      pos.push([x,y]);
+    }
   }else{
     const cols=Math.ceil(Math.sqrt(N*W/H)),rows=Math.ceil(N/cols);
     const sx=(W-pad*2)/Math.max(1,cols-1),sy=(H-pad*2)/Math.max(1,rows-1);
@@ -330,7 +341,7 @@ function computeLayout(){
 }
 function draw(){
   const w=cv.width,h=cv.height; ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,w,h); ctx.scale(dpr,dpr);
-  if(layout==='strip'||layout==='snake'||layout==='ring'){
+  if(layout==='strip'||layout==='snake'||layout==='ring'||layout==='tree'){
     ctx.strokeStyle='#1a1d27';ctx.lineWidth=2;ctx.beginPath();
     pos.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();
   }
